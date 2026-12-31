@@ -22,7 +22,7 @@ export async function signIn(_: FormState, f: FormData): Promise<FormState> {
   if (!r.success) return { error: r.error.issues[0].message };
   const { error } = await supabaseServer().auth.signInWithPassword(r.data);
   if (error) return { error: error.message.includes('Email not confirmed') ? 'Pehle email verify karo (inbox check karo).' : 'Email ya password galat hai.' };
-  return { ok:safeNext(f.get('next')(safeNext(f.get('next'))};
+  return { ok: safeNext(f.get('next'));
 }
 export async function forgot(_: FormState, f: FormData): Promise<FormState> {
   const r = email.safeParse(f.get('email'));
