@@ -1,0 +1,18 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:244 246 252;--surface:255 255 255;--raised:238 241 250;--line:220 225 240;--ink:17 21 43;--mute:100 109 140;--volt:76 61 255;--plasma:236 72 153}
+.dark{--bg:8 10 22;--surface:16 20 40;--raised:25 31 60;--line:42 50 92;--ink:238 241 255;--mute:148 158 196;--volt:190 255 60;--plasma:168 85 247}
+body{@apply bg-bg text-ink font-sans antialiased}
+.dark body{background-image:radial-gradient(900px 500px at 85% -10%,rgb(168 85 247/.18),transparent),radial-gradient(700px 400px at -5% 10%,rgb(190 255 60/.07),transparent)}
+@layer components{
+ .card{@apply rounded-2xl border border-line bg-surface p-5}
+ .btn{@apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed}
+ .btn-primary{@apply btn bg-volt text-white dark:text-black hover:brightness-110 shadow-lg shadow-volt/20}
+ .btn-ghost{@apply btn border border-line bg-raised hover:border-volt}
+ .btn-danger{@apply btn bg-bad text-white}
+ .input{@apply w-full rounded-xl border border-line bg-raised px-3.5 py-2.5 text-sm outline-none focus:border-volt focus:ring-2 focus:ring-volt/30}
+ .label{@apply mb-1 mt-3 block text-xs font-medium text-mute}
+ .chip{@apply inline-flex items-center rounded-full border border-line bg-raised px-2.5 py-0.5 text-xs}
+ .h-display{@apply font-display font-bold tracking-tight}
+}
+.katex{font-size:1.05em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
