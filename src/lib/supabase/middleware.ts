@@ -19,9 +19,6 @@ export async function updateSession(req: NextRequest) {
   const path = req.nextUrl.pathname;
   const isPublic = PUBLIC.some((p) => path === p || (p !== '/' && path.startsWith(p + '/')));
   if (!user && !isPublic) { const u = req.nextUrl.clone(); u.pathname = '/login'; u.searchParams.set('next', path); return NextResponse.redirect(u); }
-  if (user && path.startsWith('/admin')) {
-    const { data } = await sb.from('profiles').select('role').eq('id', user.id).single();
-    if (data?.role !== 'admin') { const u = req.nextUrl.clone(); u.pathname = '/dashboard'; return NextResponse.redirect(u); }
   }
   return res;
 }
